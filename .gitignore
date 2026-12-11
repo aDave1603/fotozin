@@ -1,0 +1,32 @@
+# Python / Django
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+db.sqlite3
+backend/media/
+backend/staticfiles/
+.env
+backend/.env
+!.env.example
+# Node / React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Private uploaded media
+backend/private_media/
+backend/media/
+
+# AI model files
+backend/ai_models/*.onnx
+
+# Temporary worker files
+backend/.face_processing_worker.lock

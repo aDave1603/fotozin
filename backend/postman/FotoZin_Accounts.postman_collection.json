@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "FotoZin Accounts",
+    "description": "Phase 2 photographer registration, JWT login, profile, and password APIs. Set baseUrl to http://127.0.0.1:8000. Run Register or Login before the authorized requests so accessToken and refreshToken are saved.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"},
+    {"key": "accessToken", "value": ""},
+    {"key": "refreshToken", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Register photographer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alice Lens\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"StrongPassword!123\",\n  \"phone\": \"+1 555 0100\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/register/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('accessToken', body.access);",
+              "pm.collectionVariables.set('refreshToken', body.refresh);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register rejects super admin",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Root User\",\n  \"email\": \"root@example.com\",\n  \"password\": \"StrongPassword!123\",\n  \"role\": \"super_admin\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/register/"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"StrongPassword!123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/login/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('accessToken', body.access);",
+              "pm.collectionVariables.set('refreshToken', body.refresh);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refresh token",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh\": \"{{refreshToken}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/token/refresh/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.access) pm.collectionVariables.set('accessToken', body.access);",
+              "if (body.refresh) pm.collectionVariables.set('refreshToken', body.refresh);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get profile",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+        "url": "{{baseUrl}}/api/accounts/profile/"
+      }
+    },
+    {
+      "name": "Update profile",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Alicia\",\n  \"phone\": \"+44 7700 900123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/profile/"
+      }
+    },
+    {
+      "name": "Change password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"current_password\": \"StrongPassword!123\",\n  \"new_password\": \"EvenStronger!456\"\n}"
+        },
+        "url": "{{baseUrl}}/api/accounts/change-password/"
+      }
+    }
+  ]
+}

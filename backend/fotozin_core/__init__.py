@@ -1,0 +1,1 @@
+# FotoZin core Django package

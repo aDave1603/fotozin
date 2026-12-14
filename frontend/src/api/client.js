@@ -1,8 +1,12 @@
 import axios from "axios";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 
+if (import.meta.env.PROD && !import.meta.env.VITE_API_BASE_URL) {
+  throw new Error("VITE_API_BASE_URL must be configured for production.");
+}
 export const TOKEN_STORAGE_KEYS = {
   ACCESS: "fotozin_access_token",
   REFRESH: "fotozin_refresh_token",
